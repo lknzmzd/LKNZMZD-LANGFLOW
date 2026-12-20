@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "LKNZMZD LangFlow",
   "description": "Look up German words, build a vocabulary deck and practice words you know while you browse.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimum_chrome_version": "116",
   "permissions": ["activeTab", "scripting", "storage"],
   "action": {"default_title":"LangFlow – look up selection","default_popup":"popup.html"},

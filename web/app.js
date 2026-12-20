@@ -41,7 +41,7 @@ function request(op,action){
       const r=e.data.reply;
       if(r?.error)reject(Error(r.error));else resolve(r);
     }
-    const timer=setTimeout(()=>{finish();reject(Error('Extension unavailable. Reload this page after installing.'))},op==='read'&&!linked?1000:4500);
+    const timer=setTimeout(()=>{finish();reject(Error('Extension unavailable. Reload this page after installing.'))},op==='probe'&&!installed?1000:4500);
     window.addEventListener('message',onReply);
     window.postMessage({channel:'lf:site',nonce,op,action},location.origin);
   });
@@ -51,10 +51,11 @@ async function refresh(){
   refreshing=true;
   const previous=linked,rev=revision,old=JSON.stringify(state);
   try{
-    const reply=await request('read');
+    const reply=await request(offline?'read':'probe');
     if(rev!==revision)return;
-    installed=true;linked=!!reply?.state;
-    state=linked?reply.state:local();
+    installed=offline||!!reply?.installed;
+    linked=!!reply?.allowed;
+    state=reply?.state||local();
     if(linked&&waiting){waiting=false;closeModal();notify('Connected to your Chrome vocabulary.')}
     if(previous!==linked||old!==JSON.stringify(state))render();
   }catch{

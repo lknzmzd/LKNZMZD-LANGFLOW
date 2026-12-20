@@ -1,32 +1,24 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deploy LangFlow on Cloudflare · LangFlow</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"></head><body>
 <header><div class="wrap top"><a class="brand" href="./"><img src="logo.svg" width="38" alt=""> <span>LangFlow<small>LKNZMZD</small></span></a><a href="./" class="secondary">Back to learning</a></div></header>
-<article class="wrap panel"><div class="section-label">LKNZMZD &nbsp; / &nbsp; LangFlow 1.0</div><h1>Deploy LangFlow on Cloudflare</h1>
-<p>Connect GitHub once to rebuild the dashboard and Chrome download with every production push. The website works without an API key, account service or database.</p>
+<article class="wrap panel"><div class="section-label">LKNZMZD / LangFlow 1.1.0</div><h1>Deploy LangFlow on Cloudflare Workers</h1>
+<p>Connect GitHub once. Cloudflare Workers Builds will build the static dashboard and deploy the Worker whenever you push to the production branch.</p>
 <div class="actions"><a class="primary" href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Open Workers &amp; Pages ↗</a><a class="secondary" href="https://github.com/lknzmzd/LKNZMZD-LANGFLOW">Open GitHub ↗</a></div>
-<h2>1. Import the GitHub project</h2>
-<p>In Workers &amp; Pages, choose <strong>Create application</strong>, continue to <strong>Pages</strong>, then select <strong>Import an existing Git repository</strong>. Sign in to GitHub if prompted. Grant the Cloudflare GitHub app access to <strong>lknzmzd/LKNZMZD-LANGFLOW</strong>, select it, and choose <strong>Begin setup</strong>.</p>
-<h2>2. Set the build options</h2>
-<table><tbody>
-<tr><th>Project name</th><td><code>lknzmzd-langflow</code></td></tr>
+<h2>Exact settings</h2><table><tbody>
+<tr><th>Worker name</th><td><code>lknzmzd-langflow</code></td></tr>
+<tr><th>GitHub repository</th><td><code>lknzmzd/LKNZMZD-LANGFLOW</code></td></tr>
 <tr><th>Production branch</th><td><code>main</code></td></tr>
-<tr><th>Framework preset</th><td>None</td></tr>
-<tr><th>Root directory</th><td>Repository root, leave blank</td></tr>
+<tr><th>Root directory</th><td>Repository root (blank)</td></tr>
 <tr><th>Build command</th><td><code>python3 build.py</code></td></tr>
-<tr><th>Build output directory</th><td><code>dist</code></td></tr>
-<tr><th>Configured origin in this build</th><td><code>__ORIGIN__</code></td></tr>
+<tr><th>Deploy command</th><td><code>npx wrangler deploy</code></td></tr>
+<tr><th>Assets directory</th><td><code>./dist</code> in <code>wrangler.jsonc</code></td></tr>
+<tr><th>Build variable</th><td><code>LANGFLOW_ORIGIN=https://langflow.lknzmzd.com</code></td></tr>
 </tbody></table>
-<p>Select <strong>Save and Deploy</strong>. Open the production URL from the successful deployment. The address above is a build setting. Check that the assigned hostname matches it before installing the extension.</p>
-<h2>3. Confirm the production address</h2>
-<p>If Cloudflare assigns a different URL, open the Pages project’s settings and set the production build variable <code>LANGFLOW_ORIGIN</code> to the exact HTTPS origin without a trailing slash. Retry the deployment and check this guide again. Use the same stable production value for preview builds. Previews can run locally in the browser, but the extension only connects at its designated address.</p>
-<p>For a custom domain, use <strong>Custom domains → Set up a domain</strong> in the Pages project. Verify the proposed DNS changes and wait for HTTPS to become active. Then change <code>LANGFLOW_ORIGIN</code>, rebuild and distribute the new extension. Keep the unpacked folder path the same across updates. Export useful data first. Standalone web decks belong to their original website address.</p>
-<h2>4. Test the connection</h2>
-<ol><li>On the production site choose <strong>Connect extension</strong>. Download the Chrome ZIP, unzip it and load the extracted folder using Developer mode at <code>chrome://extensions</code>.</li>
-<li>Reload the production site, select <strong>Connect extension → Continue to extension</strong> and check the exact origin in the new approval tab. Choose <strong>Allow connection</strong>.</li>
-<li>Save <strong>vereinbaren</strong>. Open Vocabulary, then Review and mark the card Good. Check the same card in the popup’s offline dashboard.</li>
-<li>To test reading practice, choose English, save <strong>das Wasser</strong> and mark it Good. On a regular article containing “water”, open LangFlow and choose <strong>Start on page</strong>. Hover over Wasser and choose <strong>Restore page</strong> in the popup when done.</li>
-<li>Disconnect to return to your original web deck. The extension deck stays on the device.</li></ol>
-<h2>Updates and recovery</h2>
-<p>Check the Pages deployment log after a push. For a failed build, check that the repository root contains <code>build.py</code> and use Python 3.10 or later. A leading slash, hostname alias or preview URL can prevent pairing. Compare the browser address with the origin above, then download the matching package, reload the unpacked extension and refresh the tab.</p>
-<p>To roll back, open Deployments and choose a working production deployment’s rollback action. Revert the corresponding Git change before the next push. Installed unpacked extensions must be updated separately.</p>
-<p>Official references · <a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Git integration</a> · <a href="https://developers.cloudflare.com/pages/configuration/custom-domains/">Custom domains</a> · <a href="https://developers.cloudflare.com/pages/configuration/headers/">Headers</a> · <a href="https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked">Load an unpacked extension</a></p>
+<h2>1. Create the Worker</h2><ol><li>Open Workers &amp; Pages in Cloudflare.</li><li>Choose <strong>Create application → GitHub</strong>, authorize Cloudflare for this repository, then select <code>lknzmzd/LKNZMZD-LANGFLOW</code>.</li><li>Set the Worker name to <strong>lknzmzd-langflow</strong>. It must match the <code>name</code> field in <code>wrangler.jsonc</code>.</li><li>Enter the build and deploy commands above. Keep the root directory blank. Save and deploy.</li></ol>
+<h2>2. Attach your domain</h2><p>Recommended public address: <strong>langflow.lknzmzd.com</strong>. In the Worker, open <strong>Settings → Domains &amp; Routes → Add → Custom Domain</strong> and enter that hostname. Cloudflare can provision DNS automatically when the <code>lknzmzd.com</code> zone is managed in the same account. Wait until HTTPS is active.</p>
+<p>If the domain cannot be attached, use the actual <code>workers.dev</code> address Cloudflare assigns as a temporary origin. Do not guess the account-specific hostname.</p>
+<h2>3. Set the website origin</h2><p>In <strong>Settings → Build → Build variables and secrets</strong>, set <code>LANGFLOW_ORIGIN</code> to exactly <code>https://langflow.lknzmzd.com</code>, without a trailing slash. This is public build configuration, not a secret. Trigger a new production build. The build embeds this origin into the website and Chrome extension allowlist.</p>
+<h2>4. Verify the deployment and extension</h2><ol><li>Confirm the production deployment succeeded and open <code>https://langflow.lknzmzd.com</code>.</li><li>Download the Chrome ZIP, extract it, then open <code>chrome://extensions</code>. Enable Developer mode and select <strong>Load unpacked</strong>.</li><li>Reload the website. Select <strong>Connect extension → Continue to extension</strong>. In the new extension approval tab, check the exact website origin and choose <strong>Allow connection</strong>.</li><li>Save a word, review it and verify that the website and extension popup show the same deck while connected.</li><li>Disconnect to return to the website's separate local deck.</li></ol>
+<h2>Automatic updates</h2><p>Open <strong>Settings → Build → Branch control</strong> and confirm <code>main</code> is the production branch. Every push to <code>main</code> runs the build command followed by the deploy command. Enable Preview Builds if you want non-main branches to produce previews.</p>
+<h2>Troubleshooting</h2><p><strong>Name mismatch:</strong> Worker name must equal the Wrangler <code>name</code>. <strong>Missing site:</strong> check that <code>python3 build.py</code> created <code>dist/</code> and the Wrangler assets directory is <code>./dist</code>. <strong>Extension won't connect:</strong> confirm the browser origin exactly matches the value embedded in <code>site.js</code> and <code>manifest.json</code>, then rebuild and reload the extension.</p>
+<p>Official references · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/">Workers Builds</a> · <a href="https://developers.cloudflare.com/workers/ci-cd/builds/configuration/">Build configuration</a> · <a href="https://developers.cloudflare.com/workers/wrangler/configuration/">Wrangler configuration</a> · <a href="https://developers.cloudflare.com/workers/static-assets/">Static Assets</a></p>
 </article></body></html>

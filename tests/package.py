@@ -42,12 +42,16 @@ for root in (build.SITE, build.EXT):
         assert not re.search(r'\beval\(|new Function\(', js.read_text()), js
 manifest = json.loads((build.EXT / 'manifest.json').read_text())
 assert manifest['manifest_version'] == 3
+assert manifest['version'] == '1.1.0'
 assert manifest['content_scripts'][0]['matches'] == [origin + '/*']
 assert set(manifest['permissions']) == {'storage', 'activeTab', 'scripting'}
 assert 'host_permissions' not in manifest
 for path in [*manifest['icons'].values(), *manifest['content_scripts'][0]['js'],
              manifest['action']['default_popup'], manifest['background']['service_worker']]:
     assert (build.EXT / path).is_file()
+wrangler = json.loads((build.ROOT / 'wrangler.jsonc').read_text())
+assert wrangler['name'] == 'lknzmzd-langflow'
+assert wrangler['assets']['directory'] == './dist'
 for path, root in [(build.SITE/'downloads/LangFlow-Chrome.zip', build.EXT),
                    (build.ROOT/'build/LangFlow-Cloudflare.zip', build.SITE)]:
     with zipfile.ZipFile(path) as z:
@@ -55,4 +59,4 @@ for path, root in [(build.SITE/'downloads/LangFlow-Chrome.zip', build.EXT),
         assert set(z.namelist()) == {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
         for name in z.namelist():
             assert z.read(name) == (root/name).read_bytes()
-print('Site assets, HTML, manifest, allowed origin and both ZIPs passed.')
+print('Site assets, HTML, manifest, Worker config, allowed origin and both ZIPs passed.')

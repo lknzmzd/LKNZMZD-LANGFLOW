@@ -1,0 +1,9 @@
+{
+  "name": "lknzmzd-langflow",
+  "private": true,
+  "version": "1.1.0",
+  "description": "German vocabulary learning website and Chrome extension",
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

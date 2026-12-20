@@ -1,4 +1,4 @@
-"""Produce a static Pages directory and a matching unpacked and zipped MV3 extension."""
+"""Produce Cloudflare Worker static assets and a matching Chrome MV3 extension."""
 import json
 import os
 import re
@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / 'dist'
 EXT = ROOT / 'build' / 'chrome'
-DEFAULT = 'https://lknzmzd-langflow.pages.dev'
+DEFAULT = 'https://langflow.lknzmzd.com'
 
 
 def origin_from_env():
@@ -29,7 +29,6 @@ def origin_from_env():
 
 
 def archive(directory, dest):
-    # Fixed timestamps and metadata make package verification repeatable.
     with zipfile.ZipFile(dest, 'w') as package:
         for path in sorted(directory.rglob('*')):
             if path.is_file():
@@ -47,8 +46,8 @@ def build():
         path.mkdir(parents=True)
     shutil.copytree(ROOT / 'web', SITE, dirs_exist_ok=True)
     shutil.copytree(ROOT / 'shared', SITE, dirs_exist_ok=True)
-    (SITE / 'site.js').write_text('const LANGFLOW_ORIGIN = ' + json.dumps(origin) + ';\n')
-    for page in ('guide.html','privacy.html'):
+    (SITE / 'site.js').write_text('const LANGFLOW_ORIGIN = ' + json.dumps(origin) + ';\\n')
+    for page in ('guide.html', 'privacy.html'):
         path = SITE / page
         path.write_text(path.read_text().replace('__ORIGIN__', origin))
     shutil.copytree(ROOT / 'extension', EXT, dirs_exist_ok=True)

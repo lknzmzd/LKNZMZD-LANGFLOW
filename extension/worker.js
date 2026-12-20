@@ -9,9 +9,10 @@ async function handle(request,sender){
   const {approved,deck}=await chrome.storage.local.get(['approved','deck']);
   const allowed=approved===LANGFLOW_ORIGIN;
   const state=deck||LF.initial();
+  // A probe reports installation without exposing the vocabulary until the user approves pairing.
+  if(op==='probe' && external)return allowed?{installed:true,allowed:true,state}:{installed:true,allowed:false};
   if(op==='connect' && external && !allowed){
-    const approval=here+'approve.html';
-    await chrome.tabs.create({url:approval});
+    await chrome.tabs.create({url:here+'approve.html'});
     return {waiting:true};
   }
   if(op==='approve' && sender.url===here+'approve.html'){
