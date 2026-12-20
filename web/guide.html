@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deploy LangFlow on Cloudflare · LangFlow</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="wrap top"><a class="brand" href="./"><img src="logo.svg" width="38" alt=""> <span>LangFlow<small>LKNZMZD</small></span></a><a href="./" class="secondary">Back to learning</a></div></header>
+<article class="wrap panel"><div class="section-label">LKNZMZD &nbsp; / &nbsp; LangFlow 1.0</div><h1>Deploy LangFlow on Cloudflare</h1>
+<p>Connect GitHub once to rebuild the dashboard and Chrome download with every production push. The website works without an API key, account service or database.</p>
+<div class="actions"><a class="primary" href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Open Workers &amp; Pages ↗</a><a class="secondary" href="https://github.com/lknzmzd/LKNZMZD-LANGFLOW">Open GitHub ↗</a></div>
+<h2>1. Import the GitHub project</h2>
+<p>In Workers &amp; Pages, choose <strong>Create application</strong>, continue to <strong>Pages</strong>, then select <strong>Import an existing Git repository</strong>. Sign in to GitHub if prompted. Grant the Cloudflare GitHub app access to <strong>lknzmzd/LKNZMZD-LANGFLOW</strong>, select it, and choose <strong>Begin setup</strong>.</p>
+<h2>2. Set the build options</h2>
+<table><tbody>
+<tr><th>Project name</th><td><code>lknzmzd-langflow</code></td></tr>
+<tr><th>Production branch</th><td><code>main</code></td></tr>
+<tr><th>Framework preset</th><td>None</td></tr>
+<tr><th>Root directory</th><td>Repository root, leave blank</td></tr>
+<tr><th>Build command</th><td><code>python3 build.py</code></td></tr>
+<tr><th>Build output directory</th><td><code>dist</code></td></tr>
+<tr><th>Configured origin in this build</th><td><code>__ORIGIN__</code></td></tr>
+</tbody></table>
+<p>Select <strong>Save and Deploy</strong>. Open the production URL from the successful deployment. The address above is a build setting. Check that the assigned hostname matches it before installing the extension.</p>
+<h2>3. Confirm the production address</h2>
+<p>If Cloudflare assigns a different URL, open the Pages project’s settings and set the production build variable <code>LANGFLOW_ORIGIN</code> to the exact HTTPS origin without a trailing slash. Retry the deployment and check this guide again. Use the same stable production value for preview builds. Previews can run locally in the browser, but the extension only connects at its designated address.</p>
+<p>For a custom domain, use <strong>Custom domains → Set up a domain</strong> in the Pages project. Verify the proposed DNS changes and wait for HTTPS to become active. Then change <code>LANGFLOW_ORIGIN</code>, rebuild and distribute the new extension. Keep the unpacked folder path the same across updates. Export useful data first. Standalone web decks belong to their original website address.</p>
+<h2>4. Test the connection</h2>
+<ol><li>On the production site choose <strong>Connect extension</strong>. Download the Chrome ZIP, unzip it and load the extracted folder using Developer mode at <code>chrome://extensions</code>.</li>
+<li>Reload the production site, select <strong>Connect extension → Continue to extension</strong> and check the exact origin in the new approval tab. Choose <strong>Allow connection</strong>.</li>
+<li>Save <strong>vereinbaren</strong>. Open Vocabulary, then Review and mark the card Good. Check the same card in the popup’s offline dashboard.</li>
+<li>To test reading practice, choose English, save <strong>das Wasser</strong> and mark it Good. On a regular article containing “water”, open LangFlow and choose <strong>Start on page</strong>. Hover over Wasser and choose <strong>Restore page</strong> in the popup when done.</li>
+<li>Disconnect to return to your original web deck. The extension deck stays on the device.</li></ol>
+<h2>Updates and recovery</h2>
+<p>Check the Pages deployment log after a push. For a failed build, check that the repository root contains <code>build.py</code> and use Python 3.10 or later. A leading slash, hostname alias or preview URL can prevent pairing. Compare the browser address with the origin above, then download the matching package, reload the unpacked extension and refresh the tab.</p>
+<p>To roll back, open Deployments and choose a working production deployment’s rollback action. Revert the corresponding Git change before the next push. Installed unpacked extensions must be updated separately.</p>
+<p>Official references · <a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Git integration</a> · <a href="https://developers.cloudflare.com/pages/configuration/custom-domains/">Custom domains</a> · <a href="https://developers.cloudflare.com/pages/configuration/headers/">Headers</a> · <a href="https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked">Load an unpacked extension</a></p>
+</article></body></html>

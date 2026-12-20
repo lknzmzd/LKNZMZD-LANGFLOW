@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangFlow · German for everyday life | LKNZMZD</title>
+<meta name="description" content="Learn German while you browse. Look up everyday words, save vocabulary and practice at your own pace.">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+<script defer src="words.js"></script><script defer src="core.js"></script><script defer src="site.js"></script><script defer src="helpers.js"></script><script defer src="icons.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><div class="wrap top">
+<a href="#learn" class="brand"><img src="logo.svg" alt="" width="40" height="40"><span>LangFlow<small>LKNZMZD</small></span></a>
+<nav aria-label="Learning tools">
+<a href="#learn" data-page="learn"><i data-icon="book"></i>Learn</a>
+<a href="#vocabulary" data-page="vocabulary"><i data-icon="bookmark"></i>Vocabulary</a>
+<a href="#review" data-page="review"><i data-icon="layers"></i>Review <span id="due" hidden></span></a>
+</nav>
+<div class="tools"><button id="connect" class="primary"><i data-icon="plug"></i><span>Connect extension</span></button>
+<button class="round" id="settings" title="Settings" aria-label="Settings"><i data-icon="gear"></i></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow"><span class="flag de"></span> German <span class="dot">•</span> Deutsch</div>
+<h1>Guten Tag!</h1><p>Learn German as you browse.</p></div></section>
+<div class="grid">
+<div id="workspace">
+<section id="learn" class="panel">
+<div class="row heading"><h2>Word lookup</h2><label class="picker"><span class="flag az" id="flag"></span><select id="lang" aria-label="Translation language"><option value="az">Azərbaycanca</option><option value="en">English</option><option value="tr">Türkçe</option></select><i data-icon="down"></i></label></div>
+<form id="search" class="search"><i data-icon="search"></i><input id="query" aria-label="Word or phrase" maxlength="96" placeholder="Type a German word…" autocomplete="off" required><button class="primary icon" title="Look up" aria-label="Look up"><i data-icon="arrow"></i></button></form>
+<div class="row directions"><button class="plain" id="reverse"><i data-icon="switch"></i><span id="direction"></span></button><button class="plain" id="discover"><i data-icon="shuffle"></i>Random word</button></div>
+<div class="result" id="result" aria-live="polite"></div></section>
+<section class="panel" id="vocabulary" hidden><div class="row heading"><h2>Vocabulary</h2><button class="plain" id="export"><i data-icon="download"></i> Export CSV</button></div>
+<label class="search"><i data-icon="search"></i><input id="filter" placeholder="Search saved words…" aria-label="Filter vocabulary"></label>
+<div id="list"></div></section>
+<section class="panel" id="review" hidden><div class="row heading"><h2>Review</h2><span class="muted" id="reviewCount"></span></div><div id="flash"></div></section>
+</div>
+<aside>
+<section class="panel progress"><div class="row heading"><h2>Daily goal</h2><button id="goal" class="plain" aria-label="Edit daily goal"><i data-icon="edit"></i></button></div>
+<div class="metric"><div class="ring"><svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="39" fill="none" stroke="#eeeafe" stroke-width="8"/><circle id="arc" cx="45" cy="45" r="39" fill="none" stroke="#694ede" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><strong id="percent"></strong></div>
+<div><div id="total"></div><p class="muted">Reviews today</p></div></div>
+<a id="practice" class="secondary wide" href="#review">Start review <i data-icon="arrow"></i></a>
+</section>
+<section class="panel topics"><div class="row heading"><h2>Life in Germany</h2><button class="plain" id="all">View all</button></div><div id="topics"></div></section>
+</aside>
+</div>
+</main>
+<footer class="wrap"><span id="storage">Saved in this browser</span><a href="#install" id="install">Install extension</a><a href="guide.html">Cloudflare guide</a><a href="privacy.html">Privacy</a><a href="https://github.com/lknzmzd/LKNZMZD-LANGFLOW">GitHub <i data-icon="external"></i></a></footer>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="row heading"><h2 id="modalTitle"></h2><button class="round" aria-label="Close dialog" id="close"><i data-icon="close"></i></button></div><div id="modal"></div></dialog>
+<div id="toast" role="status" hidden></div></body></html>

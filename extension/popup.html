@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>LangFlow</title>
+<link rel="stylesheet" href="popup.css">
+<script defer src="site.js"></script><script defer src="words.js"></script><script defer src="core.js"></script><script defer src="helpers.js"></script><script defer src="immerse.js"></script><script defer src="popup.js"></script></head>
+<body><main><div class="row"><h1><img src="logo.svg" alt="" width="32">LangFlow</h1>
+<select id="lang" aria-label="Translation language"><option value="az">Azərbaycanca</option><option value="en">English</option><option value="tr">Türkçe</option></select></div>
+<p id="info">Select a word on a page or type it below.</p>
+<form id="search" class="row"><input id="query" placeholder="German word" aria-label="Word to look up" maxlength="96" required><button class="primary">Look up</button></form>
+<button class="sub" id="reverse"></button>
+<div id="result"></div><p role="status" id="status"></p>
+<section><div class="row"><b>Reading practice</b><button id="practice">Start on page</button></div><small id="hint">Replace reviewed words on this page.</small></section>
+<div class="row"><button id="offline">Review offline</button><button class="primary" id="web">Open website ↗</button></div>
+<button class="sub" id="unlink" hidden>Disconnect website</button></main></body></html>
