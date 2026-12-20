@@ -1,0 +1,10 @@
+dist/
+build/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
